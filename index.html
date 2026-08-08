@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wine Quality Prediction</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Wine Quality Prediction</h1>
+      <p>Enter the wine features to estimate the quality score.</p>
+
+      {% if prediction is defined %}
+      <div class="result">Predicted quality: <strong>{{ prediction }}</strong></div>
+      {% endif %}
+
+      <form action="/predict" method="post" class="form-grid">
+        <label>Fixed Acidity
+          <input type="number" step="0.01" name="fixed_acidity" value="{{ defaults.fixed_acidity }}" />
+        </label>
+        <label>Volatile Acidity
+          <input type="number" step="0.01" name="volatile_acidity" value="{{ defaults.volatile_acidity }}" />
+        </label>
+        <label>Citric Acid
+          <input type="number" step="0.01" name="citric_acid" value="{{ defaults.citric_acid }}" />
+        </label>
+        <label>Residual Sugar
+          <input type="number" step="0.01" name="residual_sugar" value="{{ defaults.residual_sugar }}" />
+        </label>
+        <label>Chlorides
+          <input type="number" step="0.001" name="chlorides" value="{{ defaults.chlorides }}" />
+        </label>
+        <label>Free Sulfur Dioxide
+          <input type="number" step="1" name="free_sulfur_dioxide" value="{{ defaults.free_sulfur_dioxide }}" />
+        </label>
+        <label>Total Sulfur Dioxide
+          <input type="number" step="1" name="total_sulfur_dioxide" value="{{ defaults.total_sulfur_dioxide }}" />
+        </label>
+        <label>Density
+          <input type="number" step="0.0001" name="density" value="{{ defaults.density }}" />
+        </label>
+        <label>pH
+          <input type="number" step="0.01" name="pH" value="{{ defaults.pH }}" />
+        </label>
+        <label>Sulphates
+          <input type="number" step="0.01" name="sulphates" value="{{ defaults.sulphates }}" />
+        </label>
+        <label>Alcohol
+          <input type="number" step="0.1" name="alcohol" value="{{ defaults.alcohol }}" />
+        </label>
+        <div class="full-width">
+          <button type="submit">Predict</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>
